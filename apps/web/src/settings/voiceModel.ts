@@ -500,7 +500,7 @@ export function suggestedForLanguage(
     Number(v.provider !== activeProvider) * 4 +
     Number(!isCurated(v)) * 2 +
     Number(!madeForCalls(v))
-  return pool.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).slice(0, limit)
+  return pool.sort((a, b) => rank(a) - rank(b) || compareNames(a.name, b.name)).slice(0, limit)
 }
 
 /**
